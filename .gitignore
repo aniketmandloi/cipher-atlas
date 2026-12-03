@@ -60,3 +60,6 @@ idea.md
 /_bmad
 /_bmad-output
 /docs
+/.agents
+/.claude
+skills-lock.json
