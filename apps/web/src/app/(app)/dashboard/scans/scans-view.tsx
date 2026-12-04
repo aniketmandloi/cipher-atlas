@@ -272,7 +272,7 @@ export default function ScansView() {
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0 space-y-0.5">
-                        <p className="text-sm font-medium">
+                        <p className="text-sm font-medium wrap-anywhere">
                           {scan.connectors.length > 0
                             ? scan.connectors.map((c) => c.displayName).join(", ")
                             : "No connectors"}
