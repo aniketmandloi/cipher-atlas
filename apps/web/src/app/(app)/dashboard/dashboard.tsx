@@ -19,7 +19,7 @@ import { Bar, BarChart, Cell, Pie, PieChart, XAxis, YAxis } from "recharts";
 
 import { ChartSkeleton, StatRowSkeleton } from "@/components/list-skeleton";
 import { authClient } from "@/lib/auth-client";
-import { categoryChartColors, riskLevelChartColors } from "@/lib/status-styles";
+import { categoryChartColors, riskLevelChartColors, toneBadgeProps } from "@/lib/status-styles";
 import { trpc } from "@/utils/trpc";
 import { formatDate, scanStatusBadgeProps, scanStatusLabel, type ScanStatus } from "./scans/scans-utils";
 
@@ -166,7 +166,10 @@ export default function Dashboard({
                 <div
                   role="status"
                   aria-live="polite"
-                  className="flex items-center gap-3 rounded-xl border border-sky-600/20 bg-sky-50 px-4 py-3 text-sm text-sky-700 dark:border-sky-400/20 dark:bg-sky-500/10 dark:text-sky-300"
+                  className={cn(
+                    "flex items-center gap-3 rounded-xl border px-4 py-3 text-sm",
+                    toneBadgeProps("info").className,
+                  )}
                 >
                   <span className="relative flex size-2.5 shrink-0">
                     <span className="absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-60 motion-safe:animate-ping" />
