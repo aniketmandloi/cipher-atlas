@@ -180,7 +180,7 @@ export default function Home() {
             className="inline-flex w-fit items-center gap-2 text-sm font-medium tracking-tight sm:text-base"
           >
             <BrandMark />
-            {brand.name}
+            <span className="sr-only sm:not-sr-only">{brand.name}</span>
           </Link>
           <MarketingNav
             signedIn={Boolean(session)}
@@ -189,7 +189,7 @@ export default function Home() {
           <div className="flex items-center justify-end gap-1 sm:gap-2">
             <ThemeToggle
               variant="circle"
-              className="hidden size-8 shrink-0 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground sm:flex"
+              className="size-8 shrink-0 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
               iconClassName="size-4"
             />
             {session ? (
