@@ -8,12 +8,12 @@ type Href = Parameters<typeof NextLink>[0]["href"];
 
 import { Badge } from "@cipher-atlas/ui/components/badge";
 import { Button } from "@cipher-atlas/ui/components/motion";
-import { Card, CardContent, CardHeader, CardTitle } from "@cipher-atlas/ui/components/card";
 import { Magnetic, ScrollReveal } from "@cipher-atlas/ui/components/motion";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 
 import { ListSkeleton } from "@/components/list-skeleton";
+import { toneBadgeProps } from "@/lib/status-styles";
 import { trpc } from "@/utils/trpc";
 import {
   connectorBlockedMessage,
@@ -26,6 +26,8 @@ import {
   type CoverageOverall,
   type ScanStatus,
 } from "./scans-utils";
+
+const usableBadge = toneBadgeProps("positive");
 
 export default function ScansView() {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
@@ -132,8 +134,8 @@ export default function ScansView() {
                       </span>
                     </div>
                     <Badge
-                      variant="outline"
-                      className="shrink-0 border-emerald-500/40 bg-emerald-500/10 px-2.5 text-emerald-600 dark:text-emerald-400"
+                      variant={usableBadge.variant}
+                      className={`shrink-0 px-2.5 ${usableBadge.className ?? ""}`}
                     >
                       Usable
                     </Badge>
@@ -212,11 +214,11 @@ export default function ScansView() {
                 <span
                   role="status"
                   aria-live="polite"
-                  className="inline-flex items-center gap-1.5 text-xs text-blue-600 dark:text-blue-400"
+                  className="inline-flex items-center gap-1.5 text-xs text-sky-700 dark:text-sky-300"
                 >
                   <span className="relative flex size-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-60" />
-                    <span className="relative inline-flex size-2 rounded-full bg-blue-500" />
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-60" />
+                    <span className="relative inline-flex size-2 rounded-full bg-sky-400" />
                   </span>
                   Live — updating
                 </span>
@@ -255,30 +257,30 @@ export default function ScansView() {
             </p>
           )}
 
-          {scans.map((scan) => {
-            const { className: badgeCls, ...badgeProps } = scanStatusBadgeProps(
-              scan.status as ScanStatus,
-            );
-            const overall = scan.coverageSummary.overall as CoverageOverall;
-            const showCoverage =
-              scan.status === "completed" || scan.status === "failed";
-            const { className: covCls, ...covProps } = coverageBadgeProps(overall);
+          {scans.length > 0 && (
+            <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+              {scans.map((scan) => {
+                const { className: badgeCls, ...badgeProps } = scanStatusBadgeProps(
+                  scan.status as ScanStatus,
+                );
+                const overall = scan.coverageSummary.overall as CoverageOverall;
+                const showCoverage =
+                  scan.status === "completed" || scan.status === "failed";
+                const { className: covCls, ...covProps } = coverageBadgeProps(overall);
 
-            return (
-              <NextLink
-                key={scan.id}
-                href={`/dashboard/scans/${scan.id}` as Href}
-                className="block transition-opacity hover:opacity-80"
-              >
-                <Card>
-                  <CardHeader>
+                return (
+                  <NextLink
+                    key={scan.id}
+                    href={`/dashboard/scans/${scan.id}` as Href}
+                    className="block px-4 py-3.5 transition-colors hover:bg-muted/60 focus-visible:-outline-offset-2"
+                  >
                     <div className="flex items-start justify-between gap-4">
-                      <div className="space-y-1">
-                        <CardTitle className="font-display text-base font-medium">
+                      <div className="min-w-0 space-y-0.5">
+                        <p className="text-sm font-medium">
                           {scan.connectors.length > 0
                             ? scan.connectors.map((c) => c.displayName).join(", ")
                             : "No connectors"}
-                        </CardTitle>
+                        </p>
                         <p className="text-xs uppercase tracking-wide text-muted-foreground">
                           {scan.connectors.map((c) => c.sourceType).join(" · ")}
                         </p>
@@ -294,9 +296,7 @@ export default function ScansView() {
                         </Badge>
                       </div>
                     </div>
-                  </CardHeader>
-                  <CardContent className="space-y-3">
-                    <div className="grid grid-cols-2 gap-x-8 gap-y-2 text-xs">
+                    <div className="mt-3 grid grid-cols-2 gap-x-8 gap-y-2 text-xs sm:grid-cols-4">
                       <div>
                         <p className="text-muted-foreground">Created</p>
                         <p className="mt-0.5">{formatDate(scan.createdAt)}</p>
@@ -324,17 +324,17 @@ export default function ScansView() {
                         </div>
                       )}
                       {scan.failureMessage && (
-                        <div className="col-span-2">
+                        <div className="col-span-2 sm:col-span-4">
                           <p className="text-muted-foreground">Failure</p>
                           <p className="mt-0.5 text-destructive">{scan.failureMessage}</p>
                         </div>
                       )}
                     </div>
-                  </CardContent>
-                </Card>
-              </NextLink>
-            );
-          })}
+                  </NextLink>
+                );
+              })}
+            </div>
+          )}
         </div>
       </ScrollReveal>
     </div>

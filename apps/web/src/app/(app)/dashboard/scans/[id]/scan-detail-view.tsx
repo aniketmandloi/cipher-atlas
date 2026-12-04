@@ -204,11 +204,11 @@ export default function ScanDetailView({ scanId }: Props) {
         <div
           role="status"
           aria-live="polite"
-          className="flex items-center gap-3 rounded-xl border border-blue-500/40 bg-blue-500/10 px-4 py-3 text-sm text-blue-600 dark:text-blue-400"
+          className="flex items-center gap-3 rounded-xl border border-sky-600/20 bg-sky-50 px-4 py-3 text-sm text-sky-700 dark:border-sky-400/20 dark:bg-sky-500/10 dark:text-sky-300"
         >
           <span className="relative flex size-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-60" />
-            <span className="relative inline-flex size-2.5 rounded-full bg-blue-500" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-60" />
+            <span className="relative inline-flex size-2.5 rounded-full bg-sky-400" />
           </span>
           Scan {scan.status === "queued" ? "queued" : "in progress"} — this page updates automatically.
         </div>
@@ -248,36 +248,34 @@ export default function ScanDetailView({ scanId }: Props) {
         <ScrollReveal delay={0.04}>
           <div className="space-y-4">
             <p className="text-sm font-medium">Coverage Breakdown</p>
-            <div className="space-y-3">
+            <div className="divide-y divide-border rounded-xl border border-border bg-card">
               {(scan.coverageSlices ?? []).map((slice) => {
                 const sliceStatus = slice.coverageStatus as CoverageStatus;
                 const { className: sliceCls, ...sliceProps } = coverageStatusBadgeProps(sliceStatus);
                 const actionable = sliceActionableMessage(sliceStatus, slice.detailMessage);
                 return (
-                  <Card key={slice.id}>
-                    <CardContent className="pt-4">
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="space-y-1">
-                          <p className="text-sm font-medium">{slice.connectorDisplayName}</p>
-                          {slice.sourceType && (
-                            <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                              {slice.sourceType}
-                              {slice.segmentLabel ? ` · ${slice.segmentLabel}` : ""}
-                            </p>
-                          )}
-                          {actionable && (
-                            <p className="pt-1 text-xs text-muted-foreground">{actionable}</p>
-                          )}
-                        </div>
-                        <Badge
-                          {...sliceProps}
-                          className={`shrink-0 px-2.5 ${sliceCls ?? ""}`}
-                        >
-                          {coverageStatusLabel(sliceStatus)}
-                        </Badge>
+                  <div key={slice.id} className="px-4 py-3.5">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="space-y-1">
+                        <p className="text-sm font-medium">{slice.connectorDisplayName}</p>
+                        {slice.sourceType && (
+                          <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                            {slice.sourceType}
+                            {slice.segmentLabel ? ` · ${slice.segmentLabel}` : ""}
+                          </p>
+                        )}
+                        {actionable && (
+                          <p className="pt-1 text-xs text-muted-foreground">{actionable}</p>
+                        )}
                       </div>
-                    </CardContent>
-                  </Card>
+                      <Badge
+                        {...sliceProps}
+                        className={`shrink-0 px-2.5 ${sliceCls ?? ""}`}
+                      >
+                        {coverageStatusLabel(sliceStatus)}
+                      </Badge>
+                    </div>
+                  </div>
                 );
               })}
             </div>
@@ -336,50 +334,51 @@ export default function ScanDetailView({ scanId }: Props) {
                   {artifactsQuery.data.artifacts.length === 0 ? (
                     <p className="text-sm text-muted-foreground">No reports generated yet.</p>
                   ) : (
-                    <div className="space-y-2">
+                    <div className="divide-y divide-border rounded-xl border border-border bg-card">
                       {artifactsQuery.data.artifacts.map((artifact) => (
-                        <Card key={`${artifact.format}-${artifact.generatedAt.toString()}`}>
-                          <CardContent className="flex items-center justify-between gap-4 pt-4">
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-2">
-                                <Badge variant="outline" className="px-2.5">
-                                  {reportFormatLabel(artifact.format)}
-                                </Badge>
-                                <span className="text-sm">{formatDate(artifact.generatedAt)}</span>
-                              </div>
-                              <p className="text-xs text-muted-foreground">
-                                {formatByteSize(artifact.byteSize)} · Generated by{" "}
-                                {artifact.generatedByName}
-                              </p>
+                        <div
+                          key={`${artifact.format}-${artifact.generatedAt.toString()}`}
+                          className="flex items-center justify-between gap-4 px-4 py-3"
+                        >
+                          <div className="space-y-1">
+                            <div className="flex items-center gap-2">
+                              <Badge variant="outline" className="px-2.5">
+                                {reportFormatLabel(artifact.format)}
+                              </Badge>
+                              <span className="text-sm">{formatDate(artifact.generatedAt)}</span>
                             </div>
-                            <Button
-                              type="button"
-                              variant="outline"
-                              size="sm"
-                              className="rounded-full"
-                              disabled={
-                                artifact.format === "pdf"
-                                  ? exportPdfMutation.isPending
-                                  : exportCsvMutation.isPending
-                              }
-                              onClick={() => {
-                                if (artifact.format === "pdf") {
-                                  void handleExportPdf();
-                                } else {
-                                  void handleExportCsv();
-                                }
-                              }}
-                            >
-                              {artifact.format === "pdf"
+                            <p className="text-xs text-muted-foreground">
+                              {formatByteSize(artifact.byteSize)} · Generated by{" "}
+                              {artifact.generatedByName}
+                            </p>
+                          </div>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            className="rounded-full"
+                            disabled={
+                              artifact.format === "pdf"
                                 ? exportPdfMutation.isPending
-                                  ? "Generating…"
-                                  : "Regenerate PDF"
                                 : exportCsvMutation.isPending
-                                  ? "Generating…"
-                                  : "Regenerate CSV"}
-                            </Button>
-                          </CardContent>
-                        </Card>
+                            }
+                            onClick={() => {
+                              if (artifact.format === "pdf") {
+                                void handleExportPdf();
+                              } else {
+                                void handleExportCsv();
+                              }
+                            }}
+                          >
+                            {artifact.format === "pdf"
+                              ? exportPdfMutation.isPending
+                                ? "Generating…"
+                                : "Regenerate PDF"
+                              : exportCsvMutation.isPending
+                                ? "Generating…"
+                                : "Regenerate CSV"}
+                          </Button>
+                        </div>
                       ))}
                     </div>
                   )}
