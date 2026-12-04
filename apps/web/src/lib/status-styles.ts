@@ -11,17 +11,19 @@ export function toneBadgeProps(tone: StatusTone): ToneBadgeProps {
       return {
         variant: "outline",
         className:
-          "border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+          "border-emerald-600/20 bg-emerald-50 text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-500/10 dark:text-emerald-300",
       };
     case "warning":
       return {
         variant: "outline",
-        className: "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400",
+        className:
+          "border-amber-600/20 bg-amber-50 text-amber-800 dark:border-amber-400/20 dark:bg-amber-500/10 dark:text-amber-200",
       };
     case "info":
       return {
         variant: "outline",
-        className: "border-blue-500/40 bg-blue-500/10 text-blue-600 dark:text-blue-400",
+        className:
+          "border-sky-600/20 bg-sky-50 text-sky-700 dark:border-sky-400/20 dark:bg-sky-500/10 dark:text-sky-300",
       };
     case "negative":
       return { variant: "destructive" };
