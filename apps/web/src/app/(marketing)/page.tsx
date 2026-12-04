@@ -244,7 +244,7 @@ export default function Home() {
             <div className="relative mt-16 pb-20 sm:mt-20 sm:pb-28">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-[12%] bottom-8 h-32 rounded-[100%] bg-sky-300/25 blur-3xl dark:bg-sky-200/15"
+                className="pointer-events-none absolute inset-x-[12%] bottom-8 h-32 rounded-[100%] bg-foreground/10 blur-3xl"
               />
               <ReportPreview />
             </div>
