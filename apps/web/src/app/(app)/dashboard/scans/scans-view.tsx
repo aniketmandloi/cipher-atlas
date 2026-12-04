@@ -27,8 +27,6 @@ import {
   type ScanStatus,
 } from "./scans-utils";
 
-const usableBadge = toneBadgeProps("positive");
-
 export default function ScansView() {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
@@ -110,6 +108,7 @@ export default function ScansView() {
             <div className="space-y-2">
               {usableConnectors.map((c) => {
                 const selected = selectedIds.has(c.id);
+                const { className: usableCls, ...usableProps } = toneBadgeProps("positive");
                 return (
                   <button
                     key={c.id}
@@ -133,10 +132,7 @@ export default function ScansView() {
                         {c.sourceType}
                       </span>
                     </div>
-                    <Badge
-                      variant={usableBadge.variant}
-                      className={`shrink-0 px-2.5 ${usableBadge.className ?? ""}`}
-                    >
+                    <Badge {...usableProps} className={`shrink-0 px-2.5 ${usableCls ?? ""}`}>
                       Usable
                     </Badge>
                   </button>
