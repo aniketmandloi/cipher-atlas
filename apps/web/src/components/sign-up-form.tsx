@@ -55,8 +55,8 @@ export default function SignUpForm({ onSwitchToSignIn }: { onSwitchToSignIn: () 
   return (
     <div className="w-full">
       <ScrollReveal delay={0}>
-        <p className="text-sm font-medium text-muted-foreground">Get started</p>
-        <h1 className="mt-2 font-display text-4xl font-semibold tracking-[-0.045em]">Create account</h1>
+        <p className="text-sm text-muted-foreground">Get started</p>
+        <h1 className="mt-2 text-3xl font-medium tracking-[-0.0225em]">Create account</h1>
       </ScrollReveal>
 
       <form
@@ -80,7 +80,7 @@ export default function SignUpForm({ onSwitchToSignIn }: { onSwitchToSignIn: () 
                   value={field.state.value}
                   onBlur={field.handleBlur}
                   onChange={(e) => field.handleChange(e.target.value)}
-                  className="h-11 rounded-lg bg-background text-base md:text-sm"
+                  className="h-10 rounded-lg bg-background text-base md:text-sm"
                 />
                 {field.state.meta.errors.map((error) => (
                   <p key={error?.message} className="text-xs text-destructive">
@@ -106,7 +106,7 @@ export default function SignUpForm({ onSwitchToSignIn }: { onSwitchToSignIn: () 
                   value={field.state.value}
                   onBlur={field.handleBlur}
                   onChange={(e) => field.handleChange(e.target.value)}
-                  className="h-11 rounded-lg bg-background text-base md:text-sm"
+                  className="h-10 rounded-lg bg-background text-base md:text-sm"
                 />
                 {field.state.meta.errors.map((error) => (
                   <p key={error?.message} className="text-xs text-destructive">
@@ -132,7 +132,7 @@ export default function SignUpForm({ onSwitchToSignIn }: { onSwitchToSignIn: () 
                   value={field.state.value}
                   onBlur={field.handleBlur}
                   onChange={(e) => field.handleChange(e.target.value)}
-                  className="h-11 rounded-lg bg-background text-base md:text-sm"
+                  className="h-10 rounded-lg bg-background text-base md:text-sm"
                 />
                 {field.state.meta.errors.map((error) => (
                   <p key={error?.message} className="text-xs text-destructive">
@@ -152,8 +152,8 @@ export default function SignUpForm({ onSwitchToSignIn }: { onSwitchToSignIn: () 
               <Magnetic strength={0.2} className="w-full">
                 <Button
                   type="submit"
-                  size="lg"
-                  className="w-full"
+                  size="md"
+                  className="h-10 w-full"
                   disabled={!canSubmit || isSubmitting}
                 >
                   {isSubmitting ? "Creating account…" : "Sign Up"}
@@ -171,7 +171,7 @@ export default function SignUpForm({ onSwitchToSignIn }: { onSwitchToSignIn: () 
             onClick={onSwitchToSignIn}
             className="text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
-            Already have an account? <span className="font-medium text-primary">Sign in</span>
+            Already have an account? <span className="font-medium text-foreground">Sign in</span>
           </button>
         </div>
       </ScrollReveal>
