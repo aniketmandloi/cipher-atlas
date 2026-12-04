@@ -41,13 +41,13 @@ export default function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
           href="/"
           aria-label={brand.name}
           className={cn(
-            "flex h-10 items-center gap-2.5 rounded-lg px-1.5 text-sm font-semibold tracking-tight",
+            "flex h-10 items-center gap-2.5 rounded-md px-1.5 text-sm font-medium tracking-tight",
             collapsed && "w-full justify-center px-0",
           )}
         >
           <span
             aria-hidden
-            className="grid size-7 shrink-0 place-items-center rounded-lg bg-sidebar-primary text-[10px] font-bold text-sidebar-primary-foreground"
+            className="grid size-7 shrink-0 place-items-center rounded-md bg-sidebar-primary text-[10px] font-semibold text-sidebar-primary-foreground"
           >
             {brand.mark}
           </span>
@@ -55,7 +55,7 @@ export default function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
         </NextLink>
       </div>
 
-      <nav aria-label="App navigation" className="mt-4 flex min-h-0 flex-col gap-1 overflow-y-auto px-3 py-1">
+      <nav aria-label="App navigation" className="mt-3 flex min-h-0 flex-col gap-0.5 overflow-y-auto px-3 py-1">
         {links.map(({ to, label, Icon }) => {
           const active =
             pathname === String(to) ||
@@ -68,11 +68,11 @@ export default function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
               aria-label={collapsed ? label : undefined}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex h-10 shrink-0 items-center gap-3 rounded-lg px-3 text-sm transition-colors",
+                "flex h-8 shrink-0 items-center gap-2.5 rounded-md px-2.5 text-sm transition-colors",
                 collapsed && "justify-center px-0",
                 active
-                  ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground"
-                  : "text-muted-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
+                  ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
+                  : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
               )}
             >
               <Icon aria-hidden className="size-4 shrink-0" />
@@ -88,7 +88,7 @@ export default function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
           onClick={onToggle}
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           className={cn(
-            "flex h-9 w-full items-center gap-3 rounded-lg px-3 text-sm text-muted-foreground transition-colors hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
+            "flex h-8 w-full items-center gap-2.5 rounded-md px-2.5 text-sm text-muted-foreground transition-colors hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
             collapsed && "justify-center px-0",
           )}
         >

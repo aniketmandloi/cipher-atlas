@@ -49,17 +49,17 @@ export default function UserMenu() {
         render={
           <button
             type="button"
-            className="grid h-8 w-8 place-items-center rounded-full bg-foreground/10 text-[11px] font-semibold text-foreground transition-colors hover:bg-foreground/20"
+            className="grid h-8 w-8 place-items-center rounded-full bg-secondary text-[11px] font-medium text-secondary-foreground transition-colors hover:bg-secondary/80"
             aria-label="User menu"
           />
         }
       >
         {getInitials(session.user.name)}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-48 !bg-background">
+      <DropdownMenuContent align="end" className="min-w-48 ring-border">
         <DropdownMenuGroup>
           <DropdownMenuLabel>{session.user.name}</DropdownMenuLabel>
-          <DropdownMenuLabel className="pt-0 text-xs font-normal text-muted-foreground/60">
+          <DropdownMenuLabel className="pt-0 text-xs font-normal text-muted-foreground">
             {session.user.email}
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
