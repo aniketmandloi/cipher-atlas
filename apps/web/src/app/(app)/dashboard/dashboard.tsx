@@ -118,7 +118,6 @@ export default function Dashboard({
         <Button
           variant="secondary"
           disabled={billingPending}
-          className="rounded-full"
           onClick={async () => {
             setBillingPending(true);
             try {
