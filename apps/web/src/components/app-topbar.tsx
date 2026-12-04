@@ -38,12 +38,12 @@ export default function AppTopbar({ collapsed }: AppTopbarProps) {
       initial={false}
       className="fixed right-0 top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-border bg-background/90 px-4 backdrop-blur max-md:!left-0 sm:px-6"
     >
-      <span className="truncate text-sm font-semibold tracking-tight">{title}</span>
+      <span className="truncate text-sm font-medium tracking-tight">{title}</span>
 
       <div className="flex shrink-0 items-center gap-2">
         <ThemeToggle
           variant="circle"
-          className="size-9 rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="size-8 rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           iconClassName="h-4 w-4"
         />
         <UserMenu />
