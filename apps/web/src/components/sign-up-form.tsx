@@ -152,7 +152,6 @@ export default function SignUpForm({ onSwitchToSignIn }: { onSwitchToSignIn: () 
               <Magnetic strength={0.2} className="w-full">
                 <Button
                   type="submit"
-                  size="md"
                   className="h-10 w-full"
                   disabled={!canSubmit || isSubmitting}
                 >
