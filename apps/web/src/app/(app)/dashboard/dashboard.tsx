@@ -11,13 +11,15 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@cipher-atlas/ui/components/chart";
-import { Button, Magnetic, NumberTicker, ScrollReveal } from "@cipher-atlas/ui/components/motion";
+import { Button, ScrollReveal, buttonCn } from "@cipher-atlas/ui/components/motion";
+import { cn } from "@cipher-atlas/ui/lib/utils";
 import { useQuery } from "@tanstack/react-query";
+import { ArrowUpRight, ScanSearch } from "lucide-react";
 import { Bar, BarChart, Cell, Pie, PieChart, XAxis, YAxis } from "recharts";
 
 import { ChartSkeleton, StatRowSkeleton } from "@/components/list-skeleton";
 import { authClient } from "@/lib/auth-client";
-import { categoryChartColors, riskLevelChartColors, toneBadgeProps } from "@/lib/status-styles";
+import { categoryChartColors, riskLevelChartColors } from "@/lib/status-styles";
 import { trpc } from "@/utils/trpc";
 import { formatDate, scanStatusBadgeProps, scanStatusLabel, type ScanStatus } from "./scans/scans-utils";
 
@@ -105,41 +107,39 @@ export default function Dashboard({
   }, [snapshot]);
 
   return (
-    <div className="mt-10 space-y-10">
-      {/* Plan & billing */}
-      <ScrollReveal delay={0}>
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="space-y-1">
-            <p className="text-sm text-muted-foreground">Plan</p>
-            <p className="font-display text-2xl font-medium">{hasProSubscription ? "Pro" : "Free"}</p>
-          </div>
-          <Magnetic strength={0.25}>
-            <Button
-              size="md"
-              disabled={billingPending}
-              onClick={async () => {
-                setBillingPending(true);
-                try {
-                  if (hasProSubscription) {
-                    await authClient.customer.portal();
-                  } else {
-                    await authClient.checkout({ slug: "pro" });
-                  }
-                } finally {
-                  setBillingPending(false);
-                }
-              }}
-            >
-              {billingPending ? "Loading…" : hasProSubscription ? "Manage Subscription" : "Upgrade to Pro"}
-            </Button>
-          </Magnetic>
+    <div className="space-y-6 sm:space-y-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-linear-to-r from-card to-primary/5 p-4 sm:px-6">
+        <div>
+          <p className="text-xs font-medium text-muted-foreground">Plan</p>
+          <p className="mt-1 font-display text-xl font-semibold tracking-tight">
+            {hasProSubscription ? "Pro" : "Free"}
+          </p>
         </div>
-      </ScrollReveal>
+        <Button
+          variant="secondary"
+          disabled={billingPending}
+          className="rounded-lg hover:bg-muted"
+          onClick={async () => {
+            setBillingPending(true);
+            try {
+              if (hasProSubscription) {
+                await authClient.customer.portal();
+              } else {
+                await authClient.checkout({ slug: "pro" });
+              }
+            } finally {
+              setBillingPending(false);
+            }
+          }}
+        >
+          {billingPending ? "Loading…" : hasProSubscription ? "Manage Subscription" : "Upgrade to Pro"}
+        </Button>
+      </div>
 
       {summaryQuery.isLoading && (
         <div className="space-y-6">
           <StatRowSkeleton />
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid gap-3 lg:grid-cols-2">
             <ChartSkeleton />
             <ChartSkeleton />
           </div>
@@ -147,12 +147,12 @@ export default function Dashboard({
       )}
 
       {summaryQuery.isError && (
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-destructive/25 bg-destructive/5 p-4">
           <p className="text-sm text-destructive">Failed to load the security overview.</p>
           <button
             type="button"
             onClick={() => void summaryQuery.refetch()}
-            className="text-sm text-muted-foreground underline hover:text-foreground"
+            className="text-sm font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-current"
           >
             Retry
           </button>
@@ -169,8 +169,8 @@ export default function Dashboard({
                   aria-live="polite"
                   className="flex items-center gap-3 rounded-xl border border-blue-500/40 bg-blue-500/10 px-4 py-3 text-sm text-blue-600 dark:text-blue-400"
                 >
-                  <span className="relative flex size-2.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-60" />
+                  <span className="relative flex size-2.5 shrink-0">
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-60 motion-safe:animate-ping" />
                     <span className="relative inline-flex size-2.5 rounded-full bg-blue-500" />
                   </span>
                   A scan is {summary.latestScan?.status === "queued" ? "queued" : "running"} — results will
@@ -212,31 +212,32 @@ export default function Dashboard({
 
           {!snapshot && (
             <ScrollReveal delay={0.12}>
-              <Card>
-                <CardContent className="flex flex-col items-start gap-4 py-10">
-                  <div className="space-y-1">
-                    <p className="font-display text-lg font-medium">No scan results yet</p>
-                    <p className="text-sm text-muted-foreground">
+              <Card className="rounded-2xl ring-border">
+                <CardContent className="flex flex-col items-start gap-4 py-5 sm:px-6 sm:py-8">
+                  <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary">
+                    <ScanSearch aria-hidden className="size-5" />
+                  </span>
+                  <div className="space-y-1.5">
+                    <p className="font-display text-lg font-semibold tracking-tight">No scan results yet</p>
+                    <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
                       Connect GitHub or AWS with read-only credentials, then launch your first scan to map
                       your cryptographic footprint.
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-3">
-                    <Magnetic strength={0.25}>
-                      <NextLink href={"/dashboard/connectors" as Href}>
-                        <Button size="md">
-                          {summary.connectors.usable > 0 ? "Manage connectors" : "Add a connector"}
-                        </Button>
-                      </NextLink>
-                    </Magnetic>
+                  <div className="flex flex-wrap gap-2">
+                    <NextLink
+                      href={"/dashboard/connectors" as Href}
+                      className={buttonCn("primary", "md", "rounded-lg")}
+                    >
+                      {summary.connectors.usable > 0 ? "Manage connectors" : "Add a connector"}
+                    </NextLink>
                     {summary.connectors.usable > 0 && (
-                      <Magnetic strength={0.25}>
-                        <NextLink href={"/dashboard/scans" as Href}>
-                          <Button size="md" variant="outline">
-                            Launch first scan
-                          </Button>
-                        </NextLink>
-                      </Magnetic>
+                      <NextLink
+                        href={"/dashboard/scans" as Href}
+                        className={buttonCn("outline", "md", "rounded-lg")}
+                      >
+                        Launch first scan
+                      </NextLink>
                     )}
                   </div>
                 </CardContent>
@@ -247,10 +248,12 @@ export default function Dashboard({
           {snapshot && (
             <>
               <ScrollReveal delay={0.12}>
-                <div className="grid gap-3 md:grid-cols-2">
-                  <Card>
+                <div className="grid gap-3 lg:grid-cols-2">
+                  <Card className="min-w-0 rounded-2xl ring-border">
                     <CardHeader>
-                      <CardTitle className="font-display text-base font-medium">Findings by Risk</CardTitle>
+                      <CardTitle className="font-display text-base font-semibold tracking-tight">
+                        Findings by Risk
+                      </CardTitle>
                     </CardHeader>
                     <CardContent>
                       {riskData.length === 0 ? (
@@ -287,24 +290,26 @@ export default function Dashboard({
                     </CardContent>
                   </Card>
 
-                  <Card>
+                  <Card className="min-w-0 rounded-2xl ring-border">
                     <CardHeader>
-                      <CardTitle className="font-display text-base font-medium">
+                      <CardTitle className="font-display text-base font-semibold tracking-tight">
                         Findings by Category
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
                       <ChartContainer config={categoryChartConfig} className="max-h-56 w-full">
-                        <BarChart data={categoryData} margin={{ top: 8 }}>
-                          <XAxis
+                        <BarChart data={categoryData} layout="vertical" margin={{ right: 8 }}>
+                          <XAxis type="number" allowDecimals={false} tickLine={false} axisLine={false} />
+                          <YAxis
+                            type="category"
+                            width={86}
                             dataKey="label"
                             tickLine={false}
                             axisLine={false}
-                            tick={{ fontSize: 12 }}
+                            tick={{ fontSize: 11 }}
                           />
-                          <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={28} />
                           <ChartTooltip content={<ChartTooltipContent nameKey="count" hideLabel />} />
-                          <Bar dataKey="count" radius={[6, 6, 0, 0]}>
+                          <Bar dataKey="count" maxBarSize={20} radius={[0, 5, 5, 0]}>
                             {categoryData.map((entry) => (
                               <Cell key={entry.category} fill={entry.fill} />
                             ))}
@@ -318,9 +323,9 @@ export default function Dashboard({
 
               {snapshot.certificateCount > 0 && (
                 <ScrollReveal delay={0.16}>
-                  <Card>
+                  <Card className="rounded-2xl ring-border">
                     <CardHeader>
-                      <CardTitle className="font-display text-base font-medium">
+                      <CardTitle className="font-display text-base font-semibold tracking-tight">
                         Certificate Expiry Timeline
                       </CardTitle>
                     </CardHeader>
@@ -351,15 +356,16 @@ export default function Dashboard({
             <ScrollReveal delay={0.2}>
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <p className="text-sm font-medium">Recent Scans</p>
+                  <h2 className="text-base font-semibold tracking-tight">Recent Scans</h2>
                   <NextLink
                     href={"/dashboard/scans" as Href}
-                    className="text-xs text-muted-foreground underline hover:text-foreground"
+                    className="inline-flex items-center gap-1 rounded-sm text-sm font-medium text-primary hover:underline"
                   >
                     View all
+                    <ArrowUpRight aria-hidden className="size-3.5" />
                   </NextLink>
                 </div>
-                <div className="space-y-2">
+                <div className="divide-y divide-border rounded-2xl border border-border bg-card">
                   {summary.recentScans.map((scan) => {
                     const { className: badgeCls, ...badgeProps } = scanStatusBadgeProps(
                       scan.status as ScanStatus,
@@ -368,7 +374,7 @@ export default function Dashboard({
                       <NextLink
                         key={scan.id}
                         href={`/dashboard/scans/${scan.id}` as Href}
-                        className="flex items-center justify-between rounded-xl border border-border px-4 py-3 text-sm transition-colors hover:border-foreground/40"
+                        className="flex items-center justify-between gap-3 px-4 py-3 text-sm transition-colors first:rounded-t-2xl last:rounded-b-2xl hover:bg-muted/60 focus-visible:-outline-offset-2"
                       >
                         <span className="text-muted-foreground">
                           Queued {formatDate(scan.queuedAt)}
@@ -404,12 +410,23 @@ function StatCard({
   href: string;
 }) {
   return (
-    <NextLink href={href as Href} className="block transition-opacity hover:opacity-80">
-      <Card>
-        <CardContent className="space-y-1 py-4">
-          <p className="text-xs uppercase tracking-wide text-muted-foreground">{label}</p>
-          <p className={`font-display text-3xl font-medium ${valueClassName ?? ""}`}>
-            <NumberTicker value={value} startOnView={false} />
+    <NextLink href={href as Href} className="group block rounded-2xl">
+      <Card className="h-full rounded-2xl py-3 ring-border group-hover:ring-primary/45 group-focus-visible:ring-primary sm:py-4">
+        <CardContent className="space-y-2">
+          <div className="flex items-start justify-between gap-1.5">
+            <p className="text-xs font-medium text-muted-foreground">{label}</p>
+            <ArrowUpRight
+              aria-hidden
+              className="size-3.5 shrink-0 text-muted-foreground group-hover:text-primary group-focus-visible:text-primary"
+            />
+          </div>
+          <p
+            className={cn(
+              "font-display text-2xl font-semibold wrap-anywhere tracking-tight tabular-nums sm:text-3xl",
+              valueClassName,
+            )}
+          >
+            {value}
             {suffix && <span className="text-base text-muted-foreground">{suffix}</span>}
           </p>
         </CardContent>
