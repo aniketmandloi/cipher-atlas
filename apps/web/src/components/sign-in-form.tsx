@@ -52,8 +52,8 @@ export default function SignInForm({ onSwitchToSignUp }: { onSwitchToSignUp: () 
   return (
     <div className="w-full">
       <ScrollReveal delay={0}>
-        <p className="text-sm text-muted-foreground">Welcome back</p>
-        <h1 className="mt-2 font-display text-3xl font-medium tracking-tight">Sign in</h1>
+        <p className="text-sm font-medium text-muted-foreground">Welcome back</p>
+        <h1 className="mt-2 font-display text-4xl font-semibold tracking-[-0.045em]">Sign in</h1>
       </ScrollReveal>
 
       <form
@@ -78,7 +78,7 @@ export default function SignInForm({ onSwitchToSignUp }: { onSwitchToSignUp: () 
                   value={field.state.value}
                   onBlur={field.handleBlur}
                   onChange={(e) => field.handleChange(e.target.value)}
-                  className="h-10 rounded-lg border-border bg-transparent"
+                  className="h-11 rounded-lg bg-background text-base md:text-sm"
                 />
                 {field.state.meta.errors.map((error) => (
                   <p key={error?.message} className="text-xs text-destructive">
@@ -104,7 +104,7 @@ export default function SignInForm({ onSwitchToSignUp }: { onSwitchToSignUp: () 
                   value={field.state.value}
                   onBlur={field.handleBlur}
                   onChange={(e) => field.handleChange(e.target.value)}
-                  className="h-10 rounded-lg border-border bg-transparent"
+                  className="h-11 rounded-lg bg-background text-base md:text-sm"
                 />
                 {field.state.meta.errors.map((error) => (
                   <p key={error?.message} className="text-xs text-destructive">
@@ -124,7 +124,7 @@ export default function SignInForm({ onSwitchToSignUp }: { onSwitchToSignUp: () 
               <Magnetic strength={0.2} className="w-full">
                 <Button
                   type="submit"
-                  size="md"
+                  size="lg"
                   className="w-full"
                   disabled={!canSubmit || isSubmitting}
                 >
@@ -137,13 +137,13 @@ export default function SignInForm({ onSwitchToSignUp }: { onSwitchToSignUp: () 
       </form>
 
       <ScrollReveal delay={0.32}>
-        <div className="mt-6 text-center">
+        <div className="mt-6 border-t border-border pt-5 text-center">
           <button
             type="button"
             onClick={onSwitchToSignUp}
             className="text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
-            Need an account? <span className="text-foreground">Sign up</span>
+            Need an account? <span className="font-medium text-primary">Sign up</span>
           </button>
         </div>
       </ScrollReveal>
