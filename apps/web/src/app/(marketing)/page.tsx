@@ -186,10 +186,10 @@ export default function Home() {
             signedIn={Boolean(session)}
             className="hidden items-center gap-8 lg:flex"
           />
-          <div className="flex items-center justify-end gap-1.5 sm:gap-2">
+          <div className="flex items-center justify-end gap-1 sm:gap-2">
             <ThemeToggle
               variant="circle"
-              className="size-8 shrink-0 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+              className="hidden size-8 shrink-0 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground sm:flex"
               iconClassName="size-4"
             />
             {session ? (
@@ -198,13 +198,13 @@ export default function Home() {
               <>
                 <Link
                   href={nav.signIn.href}
-                  className={buttonCn("ghost", "sm", "shrink-0 text-sm")}
+                  className={buttonCn("ghost", "sm", "shrink-0 px-2 sm:px-3 sm:text-sm")}
                 >
                   {nav.signIn.label}
                 </Link>
                 <a
                   href={nav.cta.href}
-                  className={buttonCn("primary", "sm", "shrink-0 text-sm")}
+                  className={buttonCn("primary", "sm", "shrink-0 px-2.5 sm:px-3 sm:text-sm")}
                 >
                   {nav.cta.label}
                 </a>
