@@ -6,7 +6,8 @@
 
 @custom-variant dark (&:is(.dark *));
 
-:root {
+:root,
+.light {
   --background: #ffffff;
   --foreground: #061b31;
   --card: #ffffff;
