@@ -4,7 +4,7 @@
 @source "../../../apps/**/*.{ts,tsx}";
 @source "../**/*.{ts,tsx}";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark *):not(:where(.light, .light *)));
 
 :root,
 .light {
@@ -40,6 +40,10 @@
   --sidebar-accent-foreground: #4733c9;
   --sidebar-border: #e1e7ef;
   --sidebar-ring: #4e3ae8;
+}
+
+.light {
+  color-scheme: light;
 }
 
 .dark {
