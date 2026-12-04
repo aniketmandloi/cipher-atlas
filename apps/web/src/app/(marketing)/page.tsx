@@ -32,7 +32,7 @@ const sectionHead = "px-6 pt-24 pb-12 sm:px-10 sm:pt-28 sm:pb-14";
 const sectionHeading =
   "text-balance text-3xl font-medium leading-tight tracking-tight sm:text-5xl sm:leading-[3.5rem]";
 const cellGrid = "grid gap-px border-t border-border bg-border";
-const cardTitle = "text-lg font-medium tracking-[-0.0025em]";
+const cardTitle = "text-lg font-medium";
 const riskColors: Record<Risk, string> = {
   critical: "bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300",
   high: "bg-orange-50 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300",
@@ -357,7 +357,7 @@ export default function Home() {
                 <div className="text-7xl font-medium leading-none tracking-[-0.04em] tabular-nums sm:text-8xl">
                   {proof.stat}
                 </div>
-                <p className="mt-4 text-lg font-medium tracking-[-0.0025em]">{proof.statLabel}</p>
+                <p className={cn(cardTitle, "mt-4")}>{proof.statLabel}</p>
                 <p className="mt-3 max-w-md leading-relaxed text-muted-foreground">
                   {proof.body}
                 </p>
