@@ -226,7 +226,7 @@ export default function Home() {
             <p className="inline-flex max-w-full rounded-md bg-highlight px-2 py-1 text-xs font-medium text-highlight-foreground">
               {hero.eyebrow}
             </p>
-            <h1 className="mx-auto mt-6 max-w-3xl text-balance text-4xl font-medium leading-[1.15] tracking-tight sm:text-5xl sm:leading-[3.5rem] lg:text-[3.5rem] lg:leading-[4rem]">
+            <h1 className="mx-auto mt-6 max-w-3xl text-balance text-4xl font-medium leading-[1.15] tracking-tight sm:text-5xl sm:leading-[3.5rem]">
               {hero.headline}
             </h1>
             <p className="mx-auto mt-5 max-w-[40rem] text-pretty text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
