@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { Badge } from "@cipher-atlas/ui/components/badge";
 import { Button, ScrollReveal } from "@cipher-atlas/ui/components/motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@cipher-atlas/ui/components/card";
+import { cn } from "@cipher-atlas/ui/lib/utils";
 
 import { ListSkeleton } from "@/components/list-skeleton";
 import { toneBadgeProps, type ToneBadgeProps } from "@/lib/status-styles";
@@ -204,7 +205,10 @@ export default function ScanDetailView({ scanId }: Props) {
         <div
           role="status"
           aria-live="polite"
-          className="flex items-center gap-3 rounded-xl border border-sky-600/20 bg-sky-50 px-4 py-3 text-sm text-sky-700 dark:border-sky-400/20 dark:bg-sky-500/10 dark:text-sky-300"
+          className={cn(
+            "flex items-center gap-3 rounded-xl border px-4 py-3 text-sm",
+            toneBadgeProps("info").className,
+          )}
         >
           <span className="relative flex size-2.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-60" />
