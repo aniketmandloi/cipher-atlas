@@ -58,19 +58,19 @@ export default function Home() {
             href="/"
             className="flex items-center gap-2 text-[15px] font-semibold tracking-tight"
           >
-            <span className="grid size-6 place-items-center rounded-full bg-foreground text-[11px] font-bold text-background">
+            <span className="grid size-6 place-items-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
               {brand.mark}
             </span>
             {brand.name}
           </Link>
-          <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
+          <nav className="hidden items-center gap-8 text-sm font-medium text-foreground md:flex">
             {nav.links.map((l) => (
-              <a key={l.href} href={l.href} className="hover:text-foreground">
+              <a key={l.href} href={l.href} className="hover:text-primary">
                 {l.label}
               </a>
             ))}
             {session && (
-              <Link href="/dashboard" className="hover:text-foreground">
+              <Link href="/dashboard" className="hover:text-primary">
                 Dashboard
               </Link>
             )}
@@ -104,20 +104,24 @@ export default function Home() {
 
       <main className="mx-auto max-w-5xl px-6">
         {/* Hero */}
-        <section className="py-24 sm:py-36">
+        <section className="relative isolate overflow-x-clip py-24 sm:py-36">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 -right-32 -z-10 w-[70%] bg-[radial-gradient(38%_55%_at_35%_45%,#ffb3e6_0%,transparent_100%),radial-gradient(34%_50%_at_62%_18%,#ffb84d_0%,transparent_100%),radial-gradient(44%_60%_at_82%_72%,#533afd_0%,transparent_100%)] opacity-60 blur-3xl"
+          />
           <p className="text-sm">
             <TextShimmer duration={4}>{hero.eyebrow}</TextShimmer>
           </p>
           <TextReveal
             as="h1"
             text={hero.headline}
-            className="mt-6 max-w-3xl text-balance font-display text-4xl font-medium leading-[1.08] tracking-tight sm:text-6xl"
+            className="mt-6 max-w-3xl text-balance font-display text-4xl font-light leading-[1.1] tracking-[-0.02em] sm:text-5xl"
             split="word"
             whileInView
             once
           />
           <ScrollReveal delay={0.2}>
-            <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-6 max-w-xl text-pretty text-xl font-light leading-relaxed text-muted-foreground">
               {hero.sub}
             </p>
           </ScrollReveal>
