@@ -111,7 +111,7 @@ export default function Dashboard({
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card p-4 sm:px-6">
         <div>
           <p className="text-xs font-medium text-muted-foreground">Plan</p>
-          <p className="mt-1 text-xl font-medium tracking-[-0.0225em]">
+          <p className="mt-1 text-xl font-medium tracking-tight">
             {hasProSubscription ? "Pro" : "Free"}
           </p>
         </div>
@@ -422,7 +422,7 @@ function StatCard({
           </div>
           <p
             className={cn(
-              "text-2xl font-medium wrap-anywhere tracking-[-0.0225em] tabular-nums sm:text-3xl",
+              "text-2xl font-medium wrap-anywhere tracking-tight tabular-nums sm:text-3xl",
               valueClassName,
             )}
           >

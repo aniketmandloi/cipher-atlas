@@ -56,7 +56,7 @@ export default function SignUpForm({ onSwitchToSignIn }: { onSwitchToSignIn: () 
     <div className="w-full">
       <ScrollReveal delay={0}>
         <p className="text-sm text-muted-foreground">Get started</p>
-        <h1 className="mt-2 text-3xl font-medium tracking-[-0.0225em]">Create account</h1>
+        <h1 className="mt-2 text-3xl font-medium tracking-tight">Create account</h1>
       </ScrollReveal>
 
       <form

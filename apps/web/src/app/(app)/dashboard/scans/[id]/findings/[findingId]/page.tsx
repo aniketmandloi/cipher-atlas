@@ -66,7 +66,7 @@ export default async function FindingDetailPage({ params, searchParams }: Props)
           <span>/</span>
           <span className="text-foreground">Finding Detail</span>
         </div>
-        <h1 className="text-3xl font-medium tracking-[-0.0225em]">Finding Detail</h1>
+        <h1 className="text-3xl font-medium tracking-tight">Finding Detail</h1>
       </div>
       <FindingDetailView
         scanId={id}

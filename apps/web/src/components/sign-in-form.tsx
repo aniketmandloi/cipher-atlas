@@ -53,7 +53,7 @@ export default function SignInForm({ onSwitchToSignUp }: { onSwitchToSignUp: () 
     <div className="w-full">
       <ScrollReveal delay={0}>
         <p className="text-sm text-muted-foreground">Welcome back</p>
-        <h1 className="mt-2 text-3xl font-medium tracking-[-0.0225em]">Sign in</h1>
+        <h1 className="mt-2 text-3xl font-medium tracking-tight">Sign in</h1>
       </ScrollReveal>
 
       <form

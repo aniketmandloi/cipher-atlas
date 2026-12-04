@@ -21,7 +21,7 @@ export default async function ScansPage() {
     <div className="mx-auto max-w-5xl px-6 py-10">
       <div className="pb-8">
         <p className="text-sm text-muted-foreground">Scans</p>
-        <h1 className="mt-2 text-3xl font-medium tracking-[-0.0225em]">Scan Jobs</h1>
+        <h1 className="mt-2 text-3xl font-medium tracking-tight">Scan Jobs</h1>
       </div>
       <ScansView />
     </div>
