@@ -218,7 +218,7 @@ export default function Dashboard({
                     <ScanSearch aria-hidden className="size-5" />
                   </span>
                   <div className="space-y-1.5">
-                    <p className="text-lg font-medium tracking-[-0.0025em]">No scan results yet</p>
+                    <p className="text-lg font-medium">No scan results yet</p>
                     <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
                       Connect GitHub or AWS with read-only credentials, then launch your first scan to map
                       your cryptographic footprint.
