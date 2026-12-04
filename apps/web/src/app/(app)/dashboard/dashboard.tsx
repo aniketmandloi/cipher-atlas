@@ -108,17 +108,17 @@ export default function Dashboard({
 
   return (
     <div className="space-y-6 sm:space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-linear-to-r from-card to-primary/5 p-4 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card p-4 sm:px-6">
         <div>
           <p className="text-xs font-medium text-muted-foreground">Plan</p>
-          <p className="mt-1 font-display text-xl font-semibold tracking-tight">
+          <p className="mt-1 text-xl font-medium tracking-[-0.0225em]">
             {hasProSubscription ? "Pro" : "Free"}
           </p>
         </div>
         <Button
           variant="secondary"
           disabled={billingPending}
-          className="rounded-lg hover:bg-muted"
+          className="rounded-full"
           onClick={async () => {
             setBillingPending(true);
             try {
@@ -167,11 +167,11 @@ export default function Dashboard({
                 <div
                   role="status"
                   aria-live="polite"
-                  className="flex items-center gap-3 rounded-xl border border-blue-500/40 bg-blue-500/10 px-4 py-3 text-sm text-blue-600 dark:text-blue-400"
+                  className="flex items-center gap-3 rounded-xl border border-sky-600/20 bg-sky-50 px-4 py-3 text-sm text-sky-700 dark:border-sky-400/20 dark:bg-sky-500/10 dark:text-sky-300"
                 >
                   <span className="relative flex size-2.5 shrink-0">
-                    <span className="absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-60 motion-safe:animate-ping" />
-                    <span className="relative inline-flex size-2.5 rounded-full bg-blue-500" />
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-60 motion-safe:animate-ping" />
+                    <span className="relative inline-flex size-2.5 rounded-full bg-sky-400" />
                   </span>
                   A scan is {summary.latestScan?.status === "queued" ? "queued" : "running"} — results will
                   appear here automatically.
@@ -212,13 +212,13 @@ export default function Dashboard({
 
           {!snapshot && (
             <ScrollReveal delay={0.12}>
-              <Card className="rounded-2xl ring-border">
+              <Card>
                 <CardContent className="flex flex-col items-start gap-4 py-5 sm:px-6 sm:py-8">
-                  <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary">
+                  <span className="grid size-10 place-items-center rounded-lg border border-border bg-muted text-foreground">
                     <ScanSearch aria-hidden className="size-5" />
                   </span>
                   <div className="space-y-1.5">
-                    <p className="font-display text-lg font-semibold tracking-tight">No scan results yet</p>
+                    <p className="text-lg font-medium tracking-[-0.0025em]">No scan results yet</p>
                     <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
                       Connect GitHub or AWS with read-only credentials, then launch your first scan to map
                       your cryptographic footprint.
@@ -227,14 +227,14 @@ export default function Dashboard({
                   <div className="flex flex-wrap gap-2">
                     <NextLink
                       href={"/dashboard/connectors" as Href}
-                      className={buttonCn("primary", "md", "rounded-lg")}
+                      className={buttonCn("primary", "md")}
                     >
                       {summary.connectors.usable > 0 ? "Manage connectors" : "Add a connector"}
                     </NextLink>
                     {summary.connectors.usable > 0 && (
                       <NextLink
                         href={"/dashboard/scans" as Href}
-                        className={buttonCn("outline", "md", "rounded-lg")}
+                        className={buttonCn("outline", "md")}
                       >
                         Launch first scan
                       </NextLink>
@@ -249,9 +249,9 @@ export default function Dashboard({
             <>
               <ScrollReveal delay={0.12}>
                 <div className="grid gap-3 lg:grid-cols-2">
-                  <Card className="min-w-0 rounded-2xl ring-border">
+                  <Card className="min-w-0">
                     <CardHeader>
-                      <CardTitle className="font-display text-base font-semibold tracking-tight">
+                      <CardTitle>
                         Findings by Risk
                       </CardTitle>
                     </CardHeader>
@@ -290,9 +290,9 @@ export default function Dashboard({
                     </CardContent>
                   </Card>
 
-                  <Card className="min-w-0 rounded-2xl ring-border">
+                  <Card className="min-w-0">
                     <CardHeader>
-                      <CardTitle className="font-display text-base font-semibold tracking-tight">
+                      <CardTitle>
                         Findings by Category
                       </CardTitle>
                     </CardHeader>
@@ -323,9 +323,9 @@ export default function Dashboard({
 
               {snapshot.certificateCount > 0 && (
                 <ScrollReveal delay={0.16}>
-                  <Card className="rounded-2xl ring-border">
+                  <Card>
                     <CardHeader>
-                      <CardTitle className="font-display text-base font-semibold tracking-tight">
+                      <CardTitle>
                         Certificate Expiry Timeline
                       </CardTitle>
                     </CardHeader>
@@ -356,16 +356,16 @@ export default function Dashboard({
             <ScrollReveal delay={0.2}>
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-base font-semibold tracking-tight">Recent Scans</h2>
+                  <h2 className="text-sm font-medium">Recent Scans</h2>
                   <NextLink
                     href={"/dashboard/scans" as Href}
-                    className="inline-flex items-center gap-1 rounded-sm text-sm font-medium text-primary hover:underline"
+                    className="inline-flex items-center gap-1 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     View all
                     <ArrowUpRight aria-hidden className="size-3.5" />
                   </NextLink>
                 </div>
-                <div className="divide-y divide-border rounded-2xl border border-border bg-card">
+                <div className="divide-y divide-border rounded-xl border border-border bg-card">
                   {summary.recentScans.map((scan) => {
                     const { className: badgeCls, ...badgeProps } = scanStatusBadgeProps(
                       scan.status as ScanStatus,
@@ -374,7 +374,7 @@ export default function Dashboard({
                       <NextLink
                         key={scan.id}
                         href={`/dashboard/scans/${scan.id}` as Href}
-                        className="flex items-center justify-between gap-3 px-4 py-3 text-sm transition-colors first:rounded-t-2xl last:rounded-b-2xl hover:bg-muted/60 focus-visible:-outline-offset-2"
+                        className="flex items-center justify-between gap-3 px-4 py-3 text-sm transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-muted/60 focus-visible:-outline-offset-2"
                       >
                         <span className="text-muted-foreground">
                           Queued {formatDate(scan.queuedAt)}
@@ -410,19 +410,19 @@ function StatCard({
   href: string;
 }) {
   return (
-    <NextLink href={href as Href} className="group block rounded-2xl">
-      <Card className="h-full rounded-2xl py-3 ring-border group-hover:ring-primary/45 group-focus-visible:ring-primary sm:py-4">
+    <NextLink href={href as Href} className="group block rounded-xl">
+      <Card className="h-full py-3 group-hover:ring-foreground/30 group-focus-visible:ring-ring sm:py-4">
         <CardContent className="space-y-2">
           <div className="flex items-start justify-between gap-1.5">
             <p className="text-xs font-medium text-muted-foreground">{label}</p>
             <ArrowUpRight
               aria-hidden
-              className="size-3.5 shrink-0 text-muted-foreground group-hover:text-primary group-focus-visible:text-primary"
+              className="size-3.5 shrink-0 text-muted-foreground group-hover:text-foreground group-focus-visible:text-foreground"
             />
           </div>
           <p
             className={cn(
-              "font-display text-2xl font-semibold wrap-anywhere tracking-tight tabular-nums sm:text-3xl",
+              "text-2xl font-medium wrap-anywhere tracking-[-0.0225em] tabular-nums sm:text-3xl",
               valueClassName,
             )}
           >
