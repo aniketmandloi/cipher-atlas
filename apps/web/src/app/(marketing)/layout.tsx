@@ -3,8 +3,7 @@ export default function MarketingLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Marketing stays light whatever the app theme is.
   return (
-    <div className="light min-h-svh bg-background text-foreground">{children}</div>
+    <div className="min-h-svh bg-background text-foreground">{children}</div>
   );
 }

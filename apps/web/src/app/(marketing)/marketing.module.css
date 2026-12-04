@@ -1,7 +1,18 @@
 .hero {
+  --hero-grid-line: #414ba518;
+  --hero-glow-violet: #b3a7ff;
+  --hero-glow-blue: #c4eafa;
+  --hero-glow-indigo: #d6dcff;
   position: relative;
   isolation: isolate;
   overflow: clip;
+}
+
+:global(.dark) .hero {
+  --hero-grid-line: #b1adff20;
+  --hero-glow-violet: #32255c;
+  --hero-glow-blue: #173743;
+  --hero-glow-indigo: #252b56;
 }
 
 .hero::before {
@@ -11,11 +22,11 @@
   content: "";
   pointer-events: none;
   background:
-    linear-gradient(90deg, #414ba518 1px, transparent 1px) 50% 50% / 2.5rem 2.5rem,
-    linear-gradient(0deg, #414ba518 1px, transparent 1px) 50% 50% / 2.5rem 2.5rem,
-    radial-gradient(ellipse at 78% 36%, #b3a7ff 0%, transparent 57%),
-    radial-gradient(ellipse at 20% 58%, #c4eafa 0%, transparent 65%),
-    radial-gradient(ellipse at 95% 75%, #d6dcff 0%, transparent 60%);
+    linear-gradient(90deg, var(--hero-grid-line) 1px, transparent 1px) 50% 50% / 2.5rem 2.5rem,
+    linear-gradient(0deg, var(--hero-grid-line) 1px, transparent 1px) 50% 50% / 2.5rem 2.5rem,
+    radial-gradient(ellipse at 78% 36%, var(--hero-glow-violet) 0%, transparent 57%),
+    radial-gradient(ellipse at 20% 58%, var(--hero-glow-blue) 0%, transparent 65%),
+    radial-gradient(ellipse at 95% 75%, var(--hero-glow-indigo) 0%, transparent 60%);
   mask-image: linear-gradient(180deg, transparent, black 28%, black 74%, transparent);
 }
 
@@ -31,6 +42,10 @@
   box-shadow:
     0 32px 80px -37px #25226366,
     0 12px 22px -16px #25226366;
+}
+
+:global(.dark) .preview {
+  box-shadow: 0 24px 48px -24px #000b;
 }
 
 @media (min-width: 64rem) {

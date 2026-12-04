@@ -33,9 +33,9 @@ const section = "scroll-mt-32 py-16 sm:py-22 lg:scroll-mt-20 lg:py-26";
 const sectionHeading =
   "text-balance font-display text-3xl font-normal leading-tight tracking-[-0.04em] sm:text-[2.5rem]";
 const riskColors: Record<Risk, string> = {
-  critical: "bg-rose-50 text-rose-800",
-  high: "bg-amber-50 text-amber-900",
-  medium: "bg-indigo-50 text-indigo-800",
+  critical: "bg-rose-50 text-rose-800 dark:bg-rose-950 dark:text-rose-200",
+  high: "bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-200",
+  medium: "bg-indigo-50 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200",
   low: "bg-secondary text-muted-foreground",
 };
 
@@ -158,12 +158,11 @@ export default function Home() {
           <div className="flex items-center justify-end gap-1.5 sm:gap-3">
             <ThemeToggle
               variant="circle"
-              title="Switch app theme"
               className="size-8 shrink-0 rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground"
               iconClassName="size-4"
             />
             {session ? (
-              <UserMenu menuClassName="light" />
+              <UserMenu />
             ) : (
               <>
                 <Link
@@ -342,7 +341,7 @@ export default function Home() {
                 {proof.body}
               </p>
             </div>
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-[0_16px_36px_-26px_#1a286a80] sm:p-8">
+            <div className="rounded-2xl border border-border bg-card p-6 shadow-[0_16px_36px_-26px_#1a286a80] sm:p-8 dark:shadow-none">
               <h2 className="text-sm font-semibold text-primary">{pricing.tier}</h2>
               <div className="mt-3 flex flex-wrap items-baseline gap-1.5">
                 <span className="font-display text-5xl font-medium tracking-[-0.06em] tabular-nums">
