@@ -1,26 +1,17 @@
 "use client";
 
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, FileText } from "lucide-react";
 import Link from "next/link";
 
-import {
-  buttonCn,
-  Magnetic,
-  NumberTicker,
-  ScrollProgress,
-  ScrollReveal,
-  TextReveal,
-  TextShimmer,
-  TiltCard,
-  ThemeToggle,
-} from "@cipher-atlas/ui/components/motion";
+import { ThemeToggle, buttonCn } from "@cipher-atlas/ui/components/motion";
 import { cn } from "@cipher-atlas/ui/lib/utils";
 
-import { authClient } from "@/lib/auth-client";
 import UserMenu from "@/components/user-menu";
+import { authClient } from "@/lib/auth-client";
 import {
   brand,
   categories,
+  dashboardStats,
   finalCta,
   findings,
   footer,
@@ -35,310 +26,384 @@ import {
   trust,
 } from "@/components/marketing/content";
 
-const riskText: Record<Risk, string> = {
-  critical: "text-foreground",
-  high: "text-foreground/70",
-  medium: "text-foreground/55",
-  low: "text-foreground/45",
+import styles from "./marketing.module.css";
+
+const container = "mx-auto w-full max-w-[76rem] px-4 sm:px-8 lg:px-10";
+const section = "scroll-mt-32 py-16 sm:py-22 lg:scroll-mt-20 lg:py-26";
+const sectionHeading =
+  "text-balance font-display text-3xl font-normal leading-tight tracking-[-0.04em] sm:text-[2.5rem]";
+const riskColors: Record<Risk, string> = {
+  critical: "bg-rose-50 text-rose-800",
+  high: "bg-amber-50 text-amber-900",
+  medium: "bg-indigo-50 text-indigo-800",
+  low: "bg-secondary text-muted-foreground",
 };
 
-const cta = "h-10 rounded-full px-5 text-sm";
-const ctaGhost = "h-10 rounded-full px-5 text-sm";
+const previewStats = [
+  { label: "Assets scanned", value: dashboardStats.scanned },
+  { label: "Findings", value: dashboardStats.findings },
+  { label: "Critical", value: dashboardStats.critical },
+];
+
+function RiskLabel({ risk }: { risk: Risk }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium leading-none",
+        riskColors[risk],
+      )}
+    >
+      {riskLabel[risk]}
+    </span>
+  );
+}
+
+function MarketingNav({
+  className,
+  signedIn,
+}: {
+  className: string;
+  signedIn: boolean;
+}) {
+  const navLink =
+    "py-2 text-sm font-medium text-muted-foreground hover:text-primary";
+  return (
+    <nav aria-label="Main navigation" className={className}>
+      {nav.links.map(({ href, label }) => (
+        <a key={href} href={href} className={navLink}>
+          {label}
+        </a>
+      ))}
+      {signedIn && (
+        <Link href="/dashboard" className={navLink}>
+          Dashboard
+        </Link>
+      )}
+    </nav>
+  );
+}
+
+function ReportPreview() {
+  return (
+    <figure className={styles.preview}>
+      <figcaption className="flex items-center gap-2.5 border-b border-border bg-secondary/60 px-4 py-3.5 text-sm font-semibold sm:px-6">
+        <FileText aria-hidden="true" className="size-4 text-primary" />
+        Sample report
+      </figcaption>
+      <div className="p-4 sm:p-6">
+        <dl className="grid grid-cols-3 divide-x divide-border rounded-xl border border-border">
+          {previewStats.map(({ label, value }) => (
+            <div
+              key={label}
+              className="flex min-w-0 flex-col-reverse gap-1 p-2.5 sm:p-4"
+            >
+              <dt className="text-xs leading-tight text-muted-foreground">
+                {label}
+              </dt>
+              <dd className="text-xl font-medium tracking-tight tabular-nums sm:text-3xl">
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <ul aria-label="Sample findings" className="mt-4 divide-y divide-border sm:mt-5">
+          {findings.slice(0, 3).map(({ id, asset, detail, risk }) => (
+            <li
+              key={id}
+              className="flex items-center justify-between gap-3 py-2.5 last:pb-0 sm:py-3"
+            >
+              <div className="min-w-0">
+                <p className="text-sm font-medium">{asset}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground wrap-anywhere">
+                  {detail}
+                </p>
+              </div>
+              <RiskLabel risk={risk} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </figure>
+  );
+}
 
 export default function Home() {
   const { data: session } = authClient.useSession();
 
   return (
-    <div className="min-h-svh bg-background font-sans text-foreground selection:bg-foreground/15">
-      <ScrollProgress />
-
-      <header className="sticky top-0 z-30 border-b border-border bg-background/80 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+    <div className="min-h-svh bg-background font-sans text-foreground selection:bg-primary/15">
+      <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
+        <div
+          className={cn(
+            container,
+            "grid min-h-15 grid-cols-[1fr_auto] items-center gap-x-2 lg:grid-cols-[1fr_auto_1fr]",
+          )}
+        >
           <Link
             href="/"
-            className="flex items-center gap-2 text-[15px] font-semibold tracking-tight"
+            className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold tracking-tight sm:gap-2 sm:text-base"
           >
-            <span className="grid size-6 place-items-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
+            <span
+              aria-hidden="true"
+              className="grid size-7 shrink-0 place-items-center rounded-lg bg-primary text-[10px] font-bold text-primary-foreground sm:size-8"
+            >
               {brand.mark}
             </span>
             {brand.name}
           </Link>
-          <nav className="hidden items-center gap-8 text-sm font-medium text-foreground md:flex">
-            {nav.links.map((l) => (
-              <a key={l.href} href={l.href} className="hover:text-primary">
-                {l.label}
-              </a>
-            ))}
-            {session && (
-              <Link href="/dashboard" className="hover:text-primary">
-                Dashboard
-              </Link>
-            )}
-          </nav>
-          <div className="flex items-center gap-3">
+          <MarketingNav
+            signedIn={Boolean(session)}
+            className="hidden items-center gap-6 lg:flex xl:gap-9"
+          />
+          <div className="flex items-center justify-end gap-1.5 sm:gap-3">
             <ThemeToggle
               variant="circle"
-              className="h-8 w-8 rounded-full text-muted-foreground transition-colors hover:text-foreground"
-              iconClassName="h-4 w-4"
+              title="Switch app theme"
+              className="size-8 shrink-0 rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground"
+              iconClassName="size-4"
             />
             {session ? (
-              <UserMenu />
+              <UserMenu menuClassName="light" />
             ) : (
               <>
                 <Link
                   href={nav.signIn.href}
-                  className="hidden text-sm text-muted-foreground hover:text-foreground sm:block"
+                  className="shrink-0 py-2 text-xs font-medium hover:text-primary sm:text-sm"
                 >
                   {nav.signIn.label}
                 </Link>
-                <Magnetic strength={0.2}>
-                  <a href={nav.cta.href} className={cn(buttonCn(), cta)}>
-                    {nav.cta.label}
-                  </a>
-                </Magnetic>
+                <a
+                  href={nav.cta.href}
+                  className={buttonCn("primary", "sm", "shrink-0 px-2.5 sm:h-9 sm:px-4")}
+                >
+                  {nav.cta.label}
+                </a>
               </>
             )}
           </div>
         </div>
+        <MarketingNav
+          signedIn={Boolean(session)}
+          className={cn(
+            container,
+            "flex flex-wrap items-center gap-x-4 border-t border-border sm:gap-x-6 lg:hidden",
+          )}
+        />
       </header>
 
-      <main className="mx-auto max-w-5xl px-6">
-        {/* Hero */}
-        <section className="relative isolate overflow-x-clip py-24 sm:py-36">
+      <main>
+        <section className={styles.hero}>
           <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 -right-32 -z-10 w-[70%] bg-[radial-gradient(38%_55%_at_35%_45%,#ffb3e6_0%,transparent_100%),radial-gradient(34%_50%_at_62%_18%,#ffb84d_0%,transparent_100%),radial-gradient(44%_60%_at_82%_72%,#533afd_0%,transparent_100%)] opacity-60 blur-3xl"
-          />
-          <p className="text-sm">
-            <TextShimmer duration={4}>{hero.eyebrow}</TextShimmer>
-          </p>
-          <TextReveal
-            as="h1"
-            text={hero.headline}
-            className="mt-6 max-w-3xl text-balance font-display text-4xl font-light leading-[1.1] tracking-[-0.02em] sm:text-5xl"
-            split="word"
-            whileInView
-            once
-          />
-          <ScrollReveal delay={0.2}>
-            <p className="mt-6 max-w-xl text-pretty text-xl font-light leading-relaxed text-muted-foreground">
-              {hero.sub}
-            </p>
-          </ScrollReveal>
-          <ScrollReveal delay={0.35}>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Magnetic strength={0.3}>
+            className={cn(
+              container,
+              "grid items-center gap-10 py-14 sm:gap-14 sm:py-20 lg:grid-cols-[1.02fr_1fr] lg:gap-10 lg:py-24 xl:gap-14",
+            )}
+          >
+            <div>
+              <p className="max-w-md text-xs font-semibold leading-relaxed text-primary sm:text-sm">
+                {hero.eyebrow}
+              </p>
+              <h1 className="mt-5 max-w-[14ch] text-balance font-display text-[clamp(2.35rem,7vw,4.25rem)] font-medium leading-[1.04] tracking-[-0.055em] lg:text-[clamp(3.3rem,5vw,4.3rem)]">
+                {hero.headline}
+              </h1>
+              <p className="mt-5 max-w-[49ch] text-pretty text-base leading-7 text-muted-foreground sm:mt-6 sm:text-lg sm:leading-8">
+                {hero.sub}
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 sm:mt-8">
                 <a
                   href={hero.primaryCta.href}
-                  className={cn(buttonCn(), cta, "gap-2")}
+                  className={buttonCn("primary", "md", "h-11")}
                 >
                   {hero.primaryCta.label}
-                  <ArrowRight className="size-4" />
+                  <ArrowRight aria-hidden="true" className="size-4" />
                 </a>
-              </Magnetic>
-              <a
-                href={hero.secondaryCta.href}
-                className={cn(buttonCn("outline"), ctaGhost)}
-              >
-                {hero.secondaryCta.label}
-              </a>
-            </div>
-          </ScrollReveal>
-          <ScrollReveal delay={0.45} className="mt-20">
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-2 text-sm text-muted-foreground/70">
-              <span>{trust.line}</span>
-              {trust.verticals.map((v) => (
-                <span key={v} className="text-muted-foreground">
-                  {v}
-                </span>
-              ))}
-            </div>
-          </ScrollReveal>
-        </section>
-
-        {/* Problem + findings */}
-        <section id="product" className="scroll-mt-16 border-t border-border py-20">
-          <div className="grid gap-12 md:grid-cols-[1fr_1.4fr]">
-            <ScrollReveal>
-              <div>
-                <span className="text-sm text-muted-foreground">
-                  {problem.kicker}
-                </span>
-                <h2 className="mt-3 font-display text-3xl font-light tracking-[-0.02em]">
-                  {problem.title}
-                </h2>
-                <p className="mt-4 text-muted-foreground">{problem.body}</p>
-              </div>
-            </ScrollReveal>
-            <div className="divide-y divide-border border-y border-border">
-              {findings.map((f, i) => (
-                <ScrollReveal key={f.id} delay={i * 0.06}>
-                  <div className="flex items-center gap-4 py-3.5 text-sm">
-                    <span className="font-mono text-xs text-muted-foreground/60">
-                      {f.id}
-                    </span>
-                    <span className="text-foreground/85">{f.asset}</span>
-                    <span className="hidden truncate text-muted-foreground/70 sm:block">
-                      {f.detail}
-                    </span>
-                    <span className={cn("ml-auto text-xs", riskText[f.risk])}>
-                      {riskLabel[f.risk]}
-                    </span>
-                  </div>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* How */}
-        <section id="how" className="scroll-mt-16 border-t border-border py-20">
-          <ScrollReveal>
-            <h2 className="font-display text-3xl font-light tracking-[-0.02em]">
-              One scan. Full inventory.
-            </h2>
-          </ScrollReveal>
-          <ol className="mt-10 grid gap-10 md:grid-cols-3">
-            {steps.map((s, i) => (
-              <li key={s.n}>
-                <ScrollReveal delay={i * 0.1}>
-                  <span className="font-mono text-sm text-muted-foreground/60">
-                    {s.n}
-                  </span>
-                  <h3 className="mt-3 font-display text-lg font-normal">
-                    {s.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{s.body}</p>
-                </ScrollReveal>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        {/* Coverage */}
-        <section id="coverage" className="scroll-mt-16 border-t border-border py-20">
-          <ScrollReveal>
-            <h2 className="font-display text-3xl font-light tracking-[-0.02em]">
-              Everything quantum can break.
-            </h2>
-          </ScrollReveal>
-          <div className="mt-10 grid gap-x-12 gap-y-8 sm:grid-cols-2">
-            {categories.map((c, i) => (
-              <ScrollReveal key={c.id} delay={i * 0.08}>
-                <div className="border-t border-border pt-5">
-                  <div className="flex items-center justify-between">
-                    <h3 className="font-display text-lg font-normal">{c.name}</h3>
-                    <span className={cn("text-xs", riskText[c.risk])}>
-                      {riskLabel[c.risk]}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-sm text-muted-foreground">{c.blurb}</p>
-                  <p className="mt-3 font-mono text-xs text-muted-foreground/60">
-                    {c.sample}
-                  </p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </section>
-
-        {/* Proof + Pricing */}
-        <section
-          id="pricing"
-          className="grid scroll-mt-16 gap-12 border-t border-border py-20 md:grid-cols-2"
-        >
-          <ScrollReveal>
-            <div>
-              <div className="font-display text-6xl font-light tracking-[-0.02em]">
-                <NumberTicker value={95} suffix="%" startOnView blur />
-              </div>
-              <p className="mt-2 text-muted-foreground">{proof.statLabel}</p>
-              <p className="mt-6 max-w-sm text-sm text-muted-foreground">
-                {proof.body}
-              </p>
-            </div>
-          </ScrollReveal>
-          <TiltCard
-            max={6}
-            className="rounded-2xl border border-border p-7 shadow-[0_13px_27px_-5px_rgba(50,50,93,0.25),0_8px_16px_-8px_rgba(0,0,0,0.3)]"
-          >
-            <span className="text-sm text-muted-foreground">{pricing.tier}</span>
-            <div className="mt-2 flex items-end gap-1">
-              <NumberTicker
-                value={299}
-                prefix="$"
-                startOnView
-                className="font-display text-5xl font-light tracking-[-0.02em]"
-              />
-              <span className="pb-1.5 text-muted-foreground">
-                {pricing.period}
-              </span>
-            </div>
-            <ul className="mt-6 space-y-2.5">
-              {pricing.features.map((f) => (
-                <li
-                  key={f}
-                  className="flex items-start gap-3 text-sm text-foreground/80"
+                <a
+                  href={hero.secondaryCta.href}
+                  className={buttonCn("ghost", "md", "h-11 px-3 text-primary hover:text-primary")}
                 >
-                  <Check className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                  {f}
+                  {hero.secondaryCta.label}
+                  <ArrowRight aria-hidden="true" className="size-4" />
+                </a>
+              </div>
+            </div>
+            <ReportPreview />
+          </div>
+        </section>
+
+        <div className="border-y border-border bg-secondary/50">
+          <div
+            className={cn(
+              container,
+              "flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5 sm:py-6",
+            )}
+          >
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              {trust.line}
+            </p>
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium sm:gap-x-8">
+              {trust.verticals.map((vertical) => (
+                <li key={vertical}>{vertical}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <section
+          id="product"
+          className={cn(
+            container,
+            section,
+            "grid items-start gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16",
+          )}
+        >
+          <div>
+            <p className="text-sm font-semibold text-primary">{problem.kicker}</p>
+            <h2 className={cn(sectionHeading, "mt-3")}>{problem.title}</h2>
+            <p className="mt-4 max-w-[48ch] leading-7 text-muted-foreground">
+              {problem.body}
+            </p>
+          </div>
+          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+            <div className="flex items-center gap-2.5 border-b border-border bg-secondary/65 px-4 py-3.5 text-sm font-semibold sm:px-6">
+              <FileText aria-hidden="true" className="size-4 text-primary" />
+              Sample report
+            </div>
+            <ul aria-label="Risk findings" className="divide-y divide-border">
+              {findings.map(({ id, asset, detail, risk }) => (
+                <li
+                  key={id}
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3.5 sm:grid-cols-[5rem_minmax(0,1fr)_auto] sm:px-6"
+                >
+                  <span className="col-span-2 font-mono text-xs text-muted-foreground sm:col-span-1">
+                    {id}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium">{asset}</p>
+                    <p className="mt-0.5 text-xs text-muted-foreground wrap-anywhere">
+                      {detail}
+                    </p>
+                  </div>
+                  <RiskLabel risk={risk} />
                 </li>
               ))}
             </ul>
-            <Magnetic strength={0.2} className="mt-7 w-full">
-              <a
-                href={pricing.cta.href}
-                className={cn(buttonCn(), cta, "w-full gap-2")}
-              >
-                {pricing.cta.label}
-                <ArrowRight className="size-4" />
-              </a>
-            </Magnetic>
-            <p className="mt-3 text-center text-xs text-muted-foreground/70">
-              {pricing.secondary}
-            </p>
-          </TiltCard>
+          </div>
         </section>
 
-        {/* CTA */}
+        <div className="border-y border-border bg-secondary/60">
+          <section id="how" className={cn(container, section)}>
+            <h2 className={sectionHeading}>One scan. Full inventory.</h2>
+            <ol className="mt-8 grid divide-y divide-border rounded-2xl border border-border bg-card sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              {steps.map(({ n, title, body }) => (
+                <li key={n} className="p-5 sm:p-6 lg:p-8">
+                  <span className="font-mono text-xs font-medium text-primary">
+                    {n}
+                  </span>
+                  <h3 className="mt-3 text-lg font-semibold tracking-tight">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
+
+        <section id="coverage" className={cn(container, section)}>
+          <h2 className={sectionHeading}>Everything quantum can break.</h2>
+          <ul className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-6">
+            {categories.map(({ id, name, blurb, sample, risk }) => (
+              <li
+                key={id}
+                className="flex flex-col bg-card p-5 sm:p-6 sm:last:col-span-2 lg:col-span-2 lg:p-7 lg:[&:nth-child(-n+2)]:col-span-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                  <h3 className="text-lg font-semibold tracking-tight">{name}</h3>
+                  <RiskLabel risk={risk} />
+                </div>
+                <p className="mt-2 grow text-sm leading-relaxed text-muted-foreground">
+                  {blurb}
+                </p>
+                <p className="mt-5 font-mono text-xs text-muted-foreground">{sample}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div className="border-y border-border bg-secondary/60">
+          <section
+            id="pricing"
+            className={cn(container, section, "grid items-center gap-9 lg:grid-cols-2 lg:gap-20")}
+          >
+            <div>
+              <div className="font-display text-7xl font-normal leading-none tracking-[-0.07em] text-primary tabular-nums sm:text-8xl">
+                {proof.stat}
+              </div>
+              <p className="mt-2 text-lg font-medium tracking-tight">{proof.statLabel}</p>
+              <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">
+                {proof.body}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-border bg-card p-6 shadow-[0_16px_36px_-26px_#1a286a80] sm:p-8">
+              <h2 className="text-sm font-semibold text-primary">{pricing.tier}</h2>
+              <div className="mt-3 flex flex-wrap items-baseline gap-1.5">
+                <span className="font-display text-5xl font-medium tracking-[-0.06em] tabular-nums">
+                  {pricing.price}
+                </span>
+                <span className="text-muted-foreground">{pricing.period}</span>
+              </div>
+              <ul className="mt-6 space-y-3 border-t border-border pt-6">
+                {pricing.features.map((feature) => (
+                  <li
+                    key={feature}
+                    className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground"
+                  >
+                    <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={pricing.cta.href}
+                className={buttonCn("primary", "md", "mt-7 h-11 w-full")}
+              >
+                {pricing.cta.label}
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </a>
+              <p className="mt-3 text-center text-xs leading-relaxed text-muted-foreground">
+                {pricing.secondary}
+              </p>
+            </div>
+          </section>
+        </div>
+
         <section
           id="pilot"
-          className="scroll-mt-16 border-t border-border py-28 text-center"
+          className={cn(container, section, "grid items-center gap-6 md:grid-cols-[1fr_auto] md:gap-10")}
         >
-          <TextReveal
-            as="h2"
-            text={finalCta.title}
-            className="mx-auto max-w-2xl font-display text-3xl font-light tracking-[-0.02em] sm:text-5xl"
-            split="word"
-            whileInView
-            once
-          />
-          <ScrollReveal delay={0.15}>
-            <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+          <div>
+            <h2 className={sectionHeading}>{finalCta.title}</h2>
+            <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">
               {finalCta.body}
             </p>
-          </ScrollReveal>
-          <ScrollReveal delay={0.25}>
-            <Magnetic strength={0.3} className="mt-8 inline-flex">
-              <a
-                href={finalCta.cta.href}
-                className={cn(buttonCn(), cta, "gap-2")}
-              >
-                {finalCta.cta.label}
-                <ArrowRight className="size-4" />
-              </a>
-            </Magnetic>
-          </ScrollReveal>
+          </div>
+          <a href={finalCta.cta.href} className={buttonCn("primary", "md", "h-11 w-fit")}>
+            {finalCta.cta.label}
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </a>
         </section>
       </main>
 
-      <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-muted-foreground sm:flex-row">
-          <span className="font-medium text-foreground/80">{brand.name}</span>
-          <span className="text-xs">{footer.tagline}</span>
-          <span className="text-xs">
-            © {new Date().getFullYear()} {brand.name}
-          </span>
+      <footer className="border-t border-border bg-secondary/60">
+        <div
+          className={cn(
+            container,
+            "flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-7 text-sm text-muted-foreground",
+          )}
+        >
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="font-semibold tracking-tight text-foreground">{brand.name}</span>
+            <span className="text-xs">{footer.tagline}</span>
+          </div>
+          <span className="text-xs">© {new Date().getFullYear()} {brand.name}</span>
         </div>
       </footer>
     </div>
