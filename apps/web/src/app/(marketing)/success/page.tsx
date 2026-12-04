@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 
-import { buttonCn } from "@cipher-atlas/ui/components/motion";
-
 export default async function SuccessPage({
   searchParams,
 }: {
@@ -25,7 +23,10 @@ export default async function SuccessPage({
             ID: {checkout_id}
           </p>
         )}
-        <Link href="/dashboard" className={buttonCn("primary", "md", "mt-7")}>
+        <Link
+          href="/dashboard"
+          className="mt-7 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+        >
           Go to Dashboard
           <ArrowRight aria-hidden="true" className="size-4" />
         </Link>
