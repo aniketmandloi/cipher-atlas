@@ -26,8 +26,8 @@ export default async function ScanDetailPage({ params }: Props) {
   const { id } = await params;
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16">
-      <div className="pb-10">
+    <div className="mx-auto max-w-5xl px-6 py-10">
+      <div className="pb-8">
         {/* Breadcrumb + back button */}
         <div className="mb-4 flex items-center gap-1.5 text-sm text-muted-foreground">
           <Link
@@ -40,7 +40,7 @@ export default async function ScanDetailPage({ params }: Props) {
           <span>/</span>
           <span className="text-foreground">Scan Detail</span>
         </div>
-        <h1 className="font-display text-4xl font-medium tracking-tight">Scan Detail</h1>
+        <h1 className="text-3xl font-medium tracking-[-0.0225em]">Scan Detail</h1>
       </div>
       <ScanDetailView scanId={id} />
     </div>

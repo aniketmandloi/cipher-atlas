@@ -18,10 +18,10 @@ export default async function ConnectorsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16">
-      <div className="pb-10">
+    <div className="mx-auto max-w-5xl px-6 py-10">
+      <div className="pb-8">
         <p className="text-sm text-muted-foreground">Connectors</p>
-        <h1 className="mt-2 font-display text-4xl font-medium tracking-tight">
+        <h1 className="mt-2 text-3xl font-medium tracking-[-0.0225em]">
           Source Connectors
         </h1>
       </div>
