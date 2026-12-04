@@ -275,7 +275,7 @@ export default function FindingsBrowse({ scanId, coverageOverall }: Props) {
               : `${totalFindings} finding${totalFindings === 1 ? "" : "s"} in this completed snapshot.`}
           </p>
           {coverageOverall !== "full" && (
-            <p className="text-xs text-amber-600 dark:text-amber-400">
+            <p className="text-xs text-amber-700 dark:text-amber-200">
               Coverage was not complete — absence in a category does not prove the scope was fully
               scanned.
             </p>
@@ -290,7 +290,7 @@ export default function FindingsBrowse({ scanId, coverageOverall }: Props) {
             return (
               <Card
                 key={card.key}
-                className={active ? "border-primary/50 ring-1 ring-primary/20" : undefined}
+                className={active ? "ring-foreground/40" : undefined}
               >
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between gap-2">
@@ -459,63 +459,61 @@ export default function FindingsBrowse({ scanId, coverageOverall }: Props) {
               </Card>
             ) : (
               <div className={findingsQuery.isPlaceholderData ? "opacity-60 transition-opacity" : undefined}>
-                <div className="space-y-3">
+                <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
                   {items.map((item) => {
                     const selected = selectedFindingId === item.id;
                     const detailHref = `/dashboard/scans/${scanId}/findings/${item.id}${
                       filterQueryString ? `?${filterQueryString}` : ""
                     }` as Href;
                     return (
-                      <Card
+                      <div
                         key={item.id}
-                        className={selected ? "border-primary/50 ring-1 ring-primary/20" : undefined}
+                        className={`px-4 py-3.5 transition-colors ${selected ? "bg-muted/60" : ""}`}
                       >
-                        <CardContent className="pt-4">
-                          <button
-                            type="button"
-                            aria-expanded={selected}
-                            className="w-full text-left"
-                            onClick={() =>
-                              setSelectedFindingId((current) => (current === item.id ? null : item.id))
-                            }
-                          >
-                            <div className="flex items-start justify-between gap-4">
-                              <div className="space-y-1">
-                                <p className="text-sm font-medium">{item.title}</p>
-                                <p className="text-xs text-muted-foreground">
-                                  {categoryLabel(item.category)} · {item.code}
-                                </p>
-                                <p className="text-xs text-muted-foreground">
-                                  {item.connectorDisplayName} · {item.sourceType.toUpperCase()}
-                                </p>
-                              </div>
-                              <div className="flex shrink-0 flex-col items-end gap-1">
-                                <Badge variant={riskLevelBadgeVariant(item.riskLevel)}>
-                                  {riskLevelLabel(item.riskLevel)}
-                                </Badge>
-                                <Badge variant="outline">{replacementPriorityLabel(item.replacementPriority)}</Badge>
-                                {item.nistMapping && (
-                                  <Badge variant={nistMappingTypeBadgeVariant(item.nistMapping.mappingType)}>
-                                    {item.nistMapping.references[0]?.id ?? "NIST"} ·{" "}
-                                    {item.nistMapping.mappingType === "direct" ? "Direct" : "Interpretation"}
-                                  </Badge>
-                                )}
-                              </div>
+                        <button
+                          type="button"
+                          aria-expanded={selected}
+                          className="w-full text-left"
+                          onClick={() =>
+                            setSelectedFindingId((current) => (current === item.id ? null : item.id))
+                          }
+                        >
+                          <div className="flex items-start justify-between gap-4">
+                            <div className="space-y-1">
+                              <p className="text-sm font-medium">{item.title}</p>
+                              <p className="text-xs text-muted-foreground">
+                                {categoryLabel(item.category)} · {item.code}
+                              </p>
+                              <p className="text-xs text-muted-foreground">
+                                {item.connectorDisplayName} · {item.sourceType.toUpperCase()}
+                              </p>
                             </div>
-                            <p className="mt-3 line-clamp-2 text-xs text-muted-foreground">
-                              {item.rationale}
-                            </p>
-                          </button>
-                          <div className="mt-3">
-                            <Link
-                              href={detailHref}
-                              className="text-xs text-muted-foreground underline hover:text-foreground"
-                            >
-                              Open detail
-                            </Link>
+                            <div className="flex shrink-0 flex-col items-end gap-1">
+                              <Badge variant={riskLevelBadgeVariant(item.riskLevel)}>
+                                {riskLevelLabel(item.riskLevel)}
+                              </Badge>
+                              <Badge variant="outline">{replacementPriorityLabel(item.replacementPriority)}</Badge>
+                              {item.nistMapping && (
+                                <Badge variant={nistMappingTypeBadgeVariant(item.nistMapping.mappingType)}>
+                                  {item.nistMapping.references[0]?.id ?? "NIST"} ·{" "}
+                                  {item.nistMapping.mappingType === "direct" ? "Direct" : "Interpretation"}
+                                </Badge>
+                              )}
+                            </div>
                           </div>
-                        </CardContent>
-                      </Card>
+                          <p className="mt-3 line-clamp-2 text-xs text-muted-foreground">
+                            {item.rationale}
+                          </p>
+                        </button>
+                        <div className="mt-3">
+                          <Link
+                            href={detailHref}
+                            className="text-xs text-muted-foreground underline hover:text-foreground"
+                          >
+                            Open detail
+                          </Link>
+                        </div>
+                      </div>
                     );
                   })}
                 </div>
