@@ -164,7 +164,7 @@ export default function Home() {
                 <span className="text-sm text-muted-foreground">
                   {problem.kicker}
                 </span>
-                <h2 className="mt-3 font-display text-3xl font-medium tracking-tight">
+                <h2 className="mt-3 font-display text-3xl font-light tracking-[-0.02em]">
                   {problem.title}
                 </h2>
                 <p className="mt-4 text-muted-foreground">{problem.body}</p>
@@ -194,7 +194,7 @@ export default function Home() {
         {/* How */}
         <section id="how" className="scroll-mt-16 border-t border-border py-20">
           <ScrollReveal>
-            <h2 className="font-display text-3xl font-medium tracking-tight">
+            <h2 className="font-display text-3xl font-light tracking-[-0.02em]">
               One scan. Full inventory.
             </h2>
           </ScrollReveal>
@@ -205,7 +205,7 @@ export default function Home() {
                   <span className="font-mono text-sm text-muted-foreground/60">
                     {s.n}
                   </span>
-                  <h3 className="mt-3 font-display text-lg font-medium">
+                  <h3 className="mt-3 font-display text-lg font-normal">
                     {s.title}
                   </h3>
                   <p className="mt-2 text-sm text-muted-foreground">{s.body}</p>
@@ -218,7 +218,7 @@ export default function Home() {
         {/* Coverage */}
         <section id="coverage" className="scroll-mt-16 border-t border-border py-20">
           <ScrollReveal>
-            <h2 className="font-display text-3xl font-medium tracking-tight">
+            <h2 className="font-display text-3xl font-light tracking-[-0.02em]">
               Everything quantum can break.
             </h2>
           </ScrollReveal>
@@ -227,7 +227,7 @@ export default function Home() {
               <ScrollReveal key={c.id} delay={i * 0.08}>
                 <div className="border-t border-border pt-5">
                   <div className="flex items-center justify-between">
-                    <h3 className="font-display text-lg font-medium">{c.name}</h3>
+                    <h3 className="font-display text-lg font-normal">{c.name}</h3>
                     <span className={cn("text-xs", riskText[c.risk])}>
                       {riskLabel[c.risk]}
                     </span>
@@ -249,7 +249,7 @@ export default function Home() {
         >
           <ScrollReveal>
             <div>
-              <div className="font-display text-6xl font-medium tracking-tight">
+              <div className="font-display text-6xl font-light tracking-[-0.02em]">
                 <NumberTicker value={95} suffix="%" startOnView blur />
               </div>
               <p className="mt-2 text-muted-foreground">{proof.statLabel}</p>
@@ -258,14 +258,17 @@ export default function Home() {
               </p>
             </div>
           </ScrollReveal>
-          <TiltCard max={6} className="rounded-2xl border border-border p-7">
+          <TiltCard
+            max={6}
+            className="rounded-2xl border border-border p-7 shadow-[0_13px_27px_-5px_rgba(50,50,93,0.25),0_8px_16px_-8px_rgba(0,0,0,0.3)]"
+          >
             <span className="text-sm text-muted-foreground">{pricing.tier}</span>
             <div className="mt-2 flex items-end gap-1">
               <NumberTicker
                 value={299}
                 prefix="$"
                 startOnView
-                className="font-display text-5xl font-medium tracking-tight"
+                className="font-display text-5xl font-light tracking-[-0.02em]"
               />
               <span className="pb-1.5 text-muted-foreground">
                 {pricing.period}
@@ -305,7 +308,7 @@ export default function Home() {
           <TextReveal
             as="h2"
             text={finalCta.title}
-            className="mx-auto max-w-2xl font-display text-3xl font-medium tracking-tight sm:text-5xl"
+            className="mx-auto max-w-2xl font-display text-3xl font-light tracking-[-0.02em] sm:text-5xl"
             split="word"
             whileInView
             once
