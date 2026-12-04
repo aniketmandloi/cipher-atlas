@@ -30,7 +30,7 @@ const column = "mx-auto w-full max-w-[66rem] border-dashed border-border sm:bord
 const section = "scroll-mt-28 border-b border-border lg:scroll-mt-14";
 const sectionHead = "px-6 pt-24 pb-12 sm:px-10 sm:pt-28 sm:pb-14";
 const sectionHeading =
-  "text-balance text-3xl font-medium leading-tight tracking-[-0.0225em] sm:text-5xl sm:leading-[3.5rem]";
+  "text-balance text-3xl font-medium leading-tight tracking-tight sm:text-5xl sm:leading-[3.5rem]";
 const cellGrid = "grid gap-px border-t border-border bg-border";
 const cardTitle = "text-lg font-medium tracking-[-0.0025em]";
 const riskColors: Record<Risk, string> = {
@@ -132,7 +132,7 @@ function ReportPreview() {
                 <dt className="text-xs leading-tight text-muted-foreground">
                   {label}
                 </dt>
-                <dd className="text-xl font-medium tracking-[-0.0225em] tabular-nums sm:text-3xl">
+                <dd className="text-xl font-medium tracking-tight tabular-nums sm:text-3xl">
                   {value}
                 </dd>
               </div>
@@ -226,7 +226,7 @@ export default function Home() {
             <p className="inline-flex max-w-full rounded-md bg-highlight px-2 py-1 text-xs font-medium text-highlight-foreground">
               {hero.eyebrow}
             </p>
-            <h1 className="mx-auto mt-6 max-w-3xl text-balance text-4xl font-medium leading-[1.15] tracking-[-0.0225em] sm:text-5xl sm:leading-[3.5rem] lg:text-[3.5rem] lg:leading-[4rem]">
+            <h1 className="mx-auto mt-6 max-w-3xl text-balance text-4xl font-medium leading-[1.15] tracking-tight sm:text-5xl sm:leading-[3.5rem] lg:text-[3.5rem] lg:leading-[4rem]">
               {hero.headline}
             </h1>
             <p className="mx-auto mt-5 max-w-[40rem] text-pretty text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
@@ -365,7 +365,7 @@ export default function Home() {
               <div className="bg-card px-6 py-20 sm:px-10 sm:py-28">
                 <h2 className="text-sm text-muted-foreground">{pricing.tier}</h2>
                 <div className="mt-3 flex flex-wrap items-baseline gap-1.5">
-                  <span className="text-5xl font-medium tracking-[-0.0225em] tabular-nums">
+                  <span className="text-5xl font-medium tracking-tight tabular-nums">
                     {pricing.price}
                   </span>
                   <span className="text-muted-foreground">{pricing.period}</span>

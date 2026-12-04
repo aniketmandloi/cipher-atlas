@@ -15,7 +15,7 @@ export default async function SuccessPage({
           <Check aria-hidden="true" className="size-6" />
         </span>
         <p className="mt-6 text-sm text-muted-foreground">Payment confirmed</p>
-        <h1 className="mt-2 text-3xl font-medium tracking-[-0.0225em]">
+        <h1 className="mt-2 text-3xl font-medium tracking-tight">
           Payment Successful
         </h1>
         {checkout_id && (
